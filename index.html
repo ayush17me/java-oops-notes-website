@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java OOP Notes - Complete Reference</title>
+    <meta name="description"
+        content="Java Object-Oriented Programming notes covering Classes, Inheritance, Polymorphism, Abstraction, Interfaces, Exception Handling.">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="progress-bar">
+        <div class="progress"></div>
+    </div>
+    <header class="topbar">
+        <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div class="topbar-logo">Java OOP Notes</div>
+        <div class="topbar-search"><span class="search-icon">🔍</span><input type="text" placeholder="Search topics...">
+        </div>
+    </header>
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Part 1 - Foundations</div>
+            <a href="#1-java-introduction-program-structure" class="sidebar-link"><span
+                    class="link-num">01</span>Introduction</a>
+            <a href="#2-classes-objects" class="sidebar-link"><span class="link-num">02</span>Classes & Objects</a>
+            <a href="#3-memory-management" class="sidebar-link"><span class="link-num">03</span>Memory Management</a>
+            <a href="#4-default-values-of-data-types" class="sidebar-link"><span class="link-num">04</span>Default
+                Values</a>
+            <a href="#5-static-keyword" class="sidebar-link"><span class="link-num">05</span>Static Keyword</a>
+            <a href="#6-constructors" class="sidebar-link"><span class="link-num">06</span>Constructors</a>
+            <a href="#7-the-this-keyword" class="sidebar-link"><span class="link-num">07</span>this Keyword</a>
+            <a href="#8-the-final-keyword" class="sidebar-link"><span class="link-num">08</span>final Keyword</a>
+            <a href="#9-access-modifiers" class="sidebar-link"><span class="link-num">09</span>Access Modifiers</a>
+            <a href="#10-taking-input-in-java" class="sidebar-link"><span class="link-num">10</span>Taking Input</a>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Part 2 - Inheritance</div>
+            <a href="#11-inheritance" class="sidebar-link"><span class="link-num">11</span>Inheritance</a>
+            <a href="#12-inheritance-and-constructors" class="sidebar-link"><span class="link-num">12</span>Constructors
+                in Inheritance</a>
+            <a href="#13-the-super-keyword" class="sidebar-link"><span class="link-num">13</span>super Keyword</a>
+            <a href="#14-method-overriding-runtime-polymorphism" class="sidebar-link"><span
+                    class="link-num">14</span>Method Overriding</a>
+            <a href="#15-method-hiding-static-methods" class="sidebar-link"><span class="link-num">15</span>Method
+                Hiding</a>
+            <a href="#16-dynamic-method-dispatch-runtime-polymorphism" class="sidebar-link"><span
+                    class="link-num">16</span>Dynamic Dispatch</a>
+            <a href="#17-polymorphism-compile-time-method-overloading" class="sidebar-link"><span
+                    class="link-num">17</span>Method Overloading</a>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Part 3 - Advanced OOP</div>
+            <a href="#18-abstract-classes-methods" class="sidebar-link"><span class="link-num">18</span>Abstract
+                Classes</a>
+            <a href="#19-interfaces" class="sidebar-link"><span class="link-num">19</span>Interfaces</a>
+            <a href="#20-exception-handling" class="sidebar-link"><span class="link-num">20</span>Exception Handling</a>
+            <a href="#21-packages" class="sidebar-link"><span class="link-num">21</span>Packages</a>
+            <a href="#23-four-pillars-of-oop-summary" class="sidebar-link"><span class="link-num">22</span>OOP
+                Summary</a>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Part 4 - Practice Questions</div>
+            <a href="#1-multiple-choice-questions" class="sidebar-link"><span class="link-num">23</span>MCQs</a>
+            <a href="#2-theoretical-concepts" class="sidebar-link"><span class="link-num">24</span>Theory</a>
+            <a href="#3-packages-and-binding" class="sidebar-link"><span class="link-num">25</span>Packages &
+                Binding</a>
+            <a href="#4-exceptions" class="sidebar-link"><span class="link-num">26</span>Exceptions</a>
+            <a href="#5-final-abstract-and-programs" class="sidebar-link"><span class="link-num">27</span>Programs</a>
+            <a href="#6-uml-diagrams" class="sidebar-link"><span class="link-num">28</span>UML Diagrams</a>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="hero">
+            <h1>Java Object-Oriented Programming</h1>
+            <p>In-depth notes covering OOP concept in Java <br>Created by Ayush Mishra</p>
+        </div>
+        <div class="part-divider"><span class="part-num">Part 1</span><span class="part-title">Foundations - Classes,
+                Objects, Constructors & Keywords</span><span class="part-line"></span></div>
+        <div id="part1" class="md-content"></div>
+        <div class="part-divider"><span class="part-num">Part 2</span><span class="part-title">Inheritance, Polymorphism
+                & Dynamic Dispatch</span><span class="part-line"></span></div>
+        <div id="part2" class="md-content"></div>
+        <div class="part-divider"><span class="part-num">Part 3</span><span class="part-title">Abstract Classes,
+                Interfaces, Exceptions & Packages</span><span class="part-line"></span></div>
+        <div id="part3" class="md-content"></div>
+        <div class="part-divider"><span class="part-num">Part 4</span><span class="part-title">Practice Questions &
+                Solutions</span><span class="part-line"></span></div>
+        <div id="part4" class="md-content"></div>
+        <div class="footer">
+            <p>Java OOP Complete Notes</p>
+        </div>
+    </main>
+    <button class="back-to-top" aria-label="Back to top">↑</button>
+    <script src="script.js?v=4"></script>
+    <script>
+        async function loadContent() {
+            const renderer = new marked.Renderer();
+            renderer.code = function (code, lang) {
+                const text = typeof code === 'object' ? code.text : code;
+                const language = typeof code === 'object' ? code.lang : lang;
+                return `<pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-${language || 'text'}">${escapeHtml(text)}</code></pre>`;
+            };
+            renderer.table = function (header, body) {
+                const token = typeof header === 'object' ? header : null;
+                if (token && token.header && token.rows) {
+                    const parseCell = (cell) => marked.parseInline(cell.tokens.map(t => t.raw || t.text || '').join(''));
+                    let h = '<tr>' + token.header.map(cell => `<th>${parseCell(cell)}</th>`).join('') + '</tr>';
+                    let b = token.rows.map(row => '<tr>' + row.map(cell => `<td>${parseCell(cell)}</td>`).join('') + '</tr>').join('');
+                    return `<div class="table-wrapper"><table><thead>${h}</thead><tbody>${b}</tbody></table></div>`;
+                }
+                return `<div class="table-wrapper"><table><thead>${header}</thead><tbody>${body}</tbody></table></div>`;
+            };
+            renderer.blockquote = function (quote) {
+                let text = typeof quote === 'object' ? (quote.text || '') : quote;
+                text = marked.parseInline(text);
+                if (text.includes('[!NOTE]')) return `<div class="alert alert-note"><div>${text.replace(/\[!NOTE\]\s*/, '')}</div></div>`;
+                if (text.includes('[!TIP]')) return `<div class="alert alert-tip"><div>${text.replace(/\[!TIP\]\s*/, '')}</div></div>`;
+                if (text.includes('[!IMPORTANT]')) return `<div class="alert alert-important"><div>${text.replace(/\[!IMPORTANT\]\s*/, '')}</div></div>`;
+                if (text.includes('[!WARNING]')) return `<div class="alert alert-warning"><div>${text.replace(/\[!WARNING\]\s*/, '')}</div></div>`;
+                if (text.includes('[!CAUTION]')) return `<div class="alert alert-caution"><div>${text.replace(/\[!CAUTION\]\s*/, '')}</div></div>`;
+                return `<div class="key-insight">${text}</div>`;
+            };
+            marked.setOptions({ renderer, gfm: true, breaks: true });
+
+            const files = ['part1.md', 'part2.md', 'part3.md', 'part4.md'];
+            const cacheBust = Date.now();
+            for (let i = 0; i < files.length; i++) {
+                try {
+                    const res = await fetch(files[i] + '?v=' + cacheBust);
+                    const md = await res.text();
+                    const cleaned = md.replace(/^# .+\n+> .+\n+---\n*/m, '');
+                    document.getElementById(`part${i + 1}`).innerHTML = marked.parse(cleaned);
+                } catch (e) {
+                    document.getElementById(`part${i + 1}`).innerHTML = '<p>Error loading content.</p>';
+                }
+            }
+            addSectionIds();
+            addCopyButtons();
+            initScrollSpy();
+            if (window.initAnimations) window.initAnimations();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function copyCode(btn) {
+            const code = btn.nextElementSibling?.textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = '✓ Copied';
+                setTimeout(() => btn.textContent = 'Copy', 1500);
+            });
+        }
+
+        function addSectionIds() {
+            document.querySelectorAll('.md-content h2, .md-content h3').forEach(el => {
+                const id = el.textContent.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
+                el.id = id;
+                el.classList.add('section-heading');
+            });
+            document.querySelectorAll('.md-content h2').forEach(h2 => {
+                const section = document.createElement('div');
+                section.className = 'section';
+                section.id = h2.id;
+                h2.removeAttribute('id');
+                h2.parentNode.insertBefore(section, h2);
+
+                // Move h2 inside the section
+                section.appendChild(h2);
+
+                let next = section.nextSibling;
+                while (next && !(next.tagName === 'H2' || (next.classList && next.classList.contains('part-divider')))) {
+                    const move = next;
+                    next = next.nextSibling;
+                    section.appendChild(move);
+                }
+            });
+        }
+
+        function addCopyButtons() {
+            document.querySelectorAll('pre:not(:has(.copy-btn))').forEach(pre => {
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.textContent = 'Copy';
+                btn.onclick = function () { copyCode(this); };
+                pre.insertBefore(btn, pre.firstChild);
+            });
+        }
+
+        function initScrollSpy() {
+            const sections = document.querySelectorAll('.section[id]');
+            const links = document.querySelectorAll('.sidebar-link');
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        links.forEach(l => l.classList.remove('active'));
+                        const id = entry.target.id;
+                        links.forEach(l => {
+                            if (l.getAttribute('href') === '#' + id) l.classList.add('active');
+                        });
+                    }
+                });
+            }, { rootMargin: '-80px 0px -60% 0px' });
+            sections.forEach(s => obs.observe(s));
+        }
+
+        loadContent();
+    </script>
+</body>
+
+</html>
