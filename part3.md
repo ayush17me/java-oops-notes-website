@@ -1,4 +1,4 @@
-﻿# Java OOP - Comprehensive Notes (Part 3)
+﻿# Java OOP - Notes (Part 3)
 
 > **Topics Covered:** Abstract Classes · Interfaces · Exception Handling · Packages
 

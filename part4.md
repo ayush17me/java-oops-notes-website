@@ -379,7 +379,7 @@ Final output: `BaseMustDerived`.
 | **Variables** | Can have instance variables, final, non-final, static, non-static. | Variables are strictly `public static final` (constants). |
 | **Inheritance**| A class can `extend` only ONE abstract class. | A class can `implement` MULTIPLE interfaces. |
 | **Constructors**| Can have constructors. | Cannot have constructors. |
-| **Access Mod.** | Methods can be public, protected, private. | Methods are implicitly public. |
+| **Access Mod.** | Methods can be public, protected. | Methods are implicitly public. |
 
 > *Reference: Part 3 Section 22 - Quick Reference: Abstract Class vs Interface*
 

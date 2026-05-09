@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java OOP Notes - Printable Version (All Parts)</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    /* ===== SCREEN STYLES ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --text: #000000;
+      --muted: #333333;
+      --border: #999999;
+      --bg: #ffffff;
+      --code-bg: #f0f0f0;
+      --accent: #000000;
+      --heading: #000000;
+      --table-stripe: #f5f5f5;
+      --note-bg: #f5f5f5;
+      --note-border: #555555;
+      --tip-bg: #f5f5f5;
+      --tip-border: #555555;
+      --important-bg: #f5f5f5;
+      --important-border: #555555;
+      --warning-bg: #f5f5f5;
+      --warning-border: #555555;
+      --caution-bg: #f5f5f5;
+      --caution-border: #555555;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 11pt;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 20px 30px;
+    }
+
+    .print-header {
+      text-align: center;
+      padding: 30px 0 20px;
+      border-bottom: 3px solid var(--heading);
+      margin-bottom: 30px;
+    }
+
+    .print-header h1 {
+      font-size: 22pt;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+
+    .print-header p {
+      color: var(--muted);
+      font-size: 10pt;
+    }
+
+    .print-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      background: #000000;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 11pt;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    }
+
+    .print-btn:hover {
+      background: #333333;
+    }
+
+    .part-section {
+      margin-bottom: 10px;
+    }
+
+    .part-divider {
+      page-break-before: always;
+      border: none;
+      border-top: 3px double var(--border);
+      margin: 40px 0 30px;
+    }
+
+    /* Markdown rendered content */
+    .md-content h1 {
+      font-size: 17pt;
+      color: var(--heading);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+      margin: 28px 0 14px;
+    }
+
+    .md-content h2 {
+      font-size: 14pt;
+      color: var(--heading);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin: 24px 0 12px;
+    }
+
+    .md-content h3 {
+      font-size: 12pt;
+      color: var(--heading);
+      margin: 18px 0 8px;
+    }
+
+    .md-content h4 {
+      font-size: 11pt;
+      color: var(--heading);
+      margin: 14px 0 6px;
+    }
+
+    .md-content p {
+      margin: 6px 0;
+    }
+
+    .md-content blockquote {
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 4px;
+      font-size: 10pt;
+    }
+
+    .md-content blockquote p:first-child strong:first-child {
+      display: inline;
+    }
+
+    /* Alerts */
+    .md-content blockquote:has(p:first-child > a[href="NOTE"]),
+    .md-content .alert-note {
+      border-left-color: var(--note-border);
+      background: var(--note-bg);
+    }
+
+    .md-content .alert-tip {
+      border-left-color: var(--tip-border);
+      background: var(--tip-bg);
+    }
+
+    .md-content .alert-important {
+      border-left-color: var(--important-border);
+      background: var(--important-bg);
+    }
+
+    .md-content .alert-warning {
+      border-left-color: var(--warning-border);
+      background: var(--warning-bg);
+    }
+
+    .md-content .alert-caution {
+      border-left-color: var(--caution-border);
+      background: var(--caution-bg);
+    }
+
+    .md-content code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5pt;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid #999999;
+    }
+
+    .md-content pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+
+    .md-content pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 9pt;
+      line-height: 1.5;
+    }
+
+    .md-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+
+    .md-content th {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 10px;
+      border-top: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+    }
+
+    .md-content td {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+    }
+
+    .md-content tr:nth-child(even) td {
+      background: var(--table-stripe);
+    }
+
+    .md-content ul,
+    .md-content ol {
+      margin: 6px 0 6px 24px;
+    }
+
+    .md-content li {
+      margin: 3px 0;
+    }
+
+    .md-content hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    .md-content strong {
+      color: var(--heading);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 60px;
+      font-size: 14pt;
+      color: var(--muted);
+    }
+
+    /* Table of Contents */
+    .toc {
+      margin: 20px 0 30px;
+      page-break-after: always;
+    }
+
+    .toc h2 {
+      font-size: 16pt;
+      margin-bottom: 14px;
+      color: var(--heading);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+    }
+
+    .toc-part {
+      font-weight: 700;
+      font-size: 11pt;
+      margin: 14px 0 4px;
+      color: var(--accent);
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0 0 0 16px;
+    }
+
+    .toc li {
+      font-size: 10pt;
+      margin: 2px 0;
+      color: var(--text);
+    }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+      .print-btn {
+        display: none !important;
+      }
+
+      body {
+        padding: 0;
+        max-width: 100%;
+        font-size: 10pt;
+      }
+
+      .print-header {
+        padding: 10px 0 10px;
+        margin-bottom: 16px;
+      }
+
+      .print-header h1 {
+        font-size: 18pt;
+      }
+
+      .md-content h1 {
+        font-size: 15pt;
+        margin: 20px 0 10px;
+      }
+
+      .md-content h2 {
+        font-size: 12.5pt;
+        margin: 16px 0 8px;
+      }
+
+      .md-content h3 {
+        font-size: 11pt;
+        margin: 12px 0 6px;
+      }
+
+      .md-content pre {
+        font-size: 8.5pt;
+        padding: 8px 10px;
+      }
+
+      .md-content table {
+        font-size: 9pt;
+      }
+
+      .md-content th,
+      .md-content td {
+        padding: 5px 7px;
+      }
+
+      .md-content blockquote {
+        padding: 6px 10px;
+        font-size: 9pt;
+      }
+
+      .part-divider {
+        margin: 10px 0 10px;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        page-break-after: avoid;
+      }
+
+      pre,
+      table,
+      blockquote {
+        page-break-inside: avoid;
+      }
+
+      .part-section {
+        page-break-before: always;
+      }
+
+      .part-section:first-of-type {
+        page-break-before: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+
+  <div class="print-header">
+    <h1>Java Object-Oriented Programming</h1>
+    <p>Notes &amp; PYQ Solutions - IT2205</p>
+  </div>
+
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <div class="toc-part">Part 1 - Foundations</div>
+    <ul>
+      <li>1. Java Introduction &amp; Program Structure</li>
+      <li>2. Classes &amp; Objects</li>
+      <li>3. Memory Management</li>
+      <li>4. Default Values of Data Types</li>
+      <li>5. Static Keyword</li>
+      <li>6. Constructors</li>
+      <li>7. The <code>this</code> Keyword</li>
+      <li>8. The <code>final</code> Keyword</li>
+      <li>9. Access Modifiers</li>
+      <li>10. Taking Input in Java</li>
+    </ul>
+    <div class="toc-part">Part 2 - Inheritance &amp; Polymorphism</div>
+    <ul>
+      <li>11. Inheritance</li>
+      <li>12. Inheritance and Constructors</li>
+      <li>13. The <code>super</code> Keyword</li>
+      <li>14. Method Overriding (Runtime Polymorphism)</li>
+      <li>15. Method Hiding (Static Methods)</li>
+      <li>16. Dynamic Method Dispatch</li>
+      <li>17. Polymorphism - Compile-Time</li>
+    </ul>
+    <div class="toc-part">Part 3 - Abstraction, Interfaces &amp; Exceptions</div>
+    <ul>
+      <li>18. Abstract Classes &amp; Methods</li>
+      <li>19. Interfaces</li>
+      <li>20. Exception Handling</li>
+      <li>21. Packages</li>
+      <li>22. Abstract Class vs Interface - Quick Reference</li>
+      <li>23. Four Pillars of OOP - Summary</li>
+    </ul>
+    <div class="toc-part">Part 4 - Practice Questions &amp; PYQ Solutions</div>
+    <ul>
+      <li>1. Multiple Choice Questions</li>
+      <li>2. Theoretical Concepts</li>
+      <li>3. Packages and Binding</li>
+      <li>4. Exceptions</li>
+      <li>5. Final, Abstract, and Programs</li>
+      <li>6. UML Diagrams</li>
+    </ul>
+  </div>
+
+  <div id="content">
+    <div class="loading">Loading notes...</div>
+  </div>
+
+  <script>
+    const files = ['part1.md', 'part2.md', 'part3.md', 'part4.md'];
+    const labels = [
+      'Part 1 - Foundations',
+      'Part 2 - Inheritance & Polymorphism',
+      'Part 3 - Abstraction, Interfaces & Exceptions',
+      'Part 4 - Practice Questions & PYQ Solutions'
+    ];
+
+    function processAlerts(html) {
+      // Convert GitHub-style alerts [!NOTE], [!TIP], etc.
+      html = html.replace(
+        /<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]<br>/gi,
+        (match, type) => `<blockquote class="alert-${type.toLowerCase()}"><p>`
+      );
+      // Replace common emojis with text equivalents for B&W print
+      html = html.replace(/\u2705/g, 'Yes');   // checkmark
+      html = html.replace(/\u274C/g, 'No');    // cross mark
+      html = html.replace(/\u2714/g, 'Yes');
+      html = html.replace(/\u2716/g, 'No');
+      html = html.replace(/\u2713/g, 'Yes');
+      // Strip any remaining emoji characters
+      html = html.replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1FA00}-\u{1FAFF}\u{FE00}-\u{FE0F}\u{200D}]/gu, '');
+      // Replace em dashes with normal dashes
+      html = html.replace(/\u2014/g, '-');
+      html = html.replace(/\u2013/g, '-');
+      return html;
+    }
+
+    async function loadAll() {
+      const container = document.getElementById('content');
+      container.innerHTML = '';
+
+      for (let i = 0; i < files.length; i++) {
+        try {
+          const res = await fetch(files[i]);
+          if (!res.ok) throw new Error(`Failed to load ${files[i]}`);
+          const md = await res.text();
+
+          if (i > 0) {
+            const divider = document.createElement('hr');
+            divider.className = 'part-divider';
+            container.appendChild(divider);
+          }
+
+          const section = document.createElement('div');
+          section.className = 'part-section';
+
+          let rendered = marked.parse(md);
+          rendered = processAlerts(rendered);
+
+          section.innerHTML = `<div class="md-content">${rendered}</div>`;
+          container.appendChild(section);
+        } catch (e) {
+          const err = document.createElement('p');
+          err.textContent = `Error loading ${files[i]}: ${e.message}`;
+          err.style.color = 'red';
+          container.appendChild(err);
+        }
+      }
+    }
+
+    marked.setOptions({ gfm: true, breaks: true });
+    loadAll();
+  </script>
+
+</body>
+
+</html>

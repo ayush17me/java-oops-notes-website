@@ -1,4 +1,4 @@
-﻿# Java OOP - Comprehensive Notes (Part 1)
+﻿# Java OOP - Notes (Part 1)
 
 > **Topics Covered:** Introduction · Classes & Objects · Memory · Static Keyword · Constructors · `this` Keyword · `final` Keyword · Access Modifiers
 

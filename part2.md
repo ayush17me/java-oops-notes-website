@@ -1,4 +1,4 @@
-﻿# Java OOP - Comprehensive Notes (Part 2)
+﻿# Java OOP - Notes (Part 2)
 
 > **Topics Covered:** Inheritance · `super` Keyword · Method Overriding · Method Hiding · Dynamic Method Dispatch · Polymorphism (Compile-time)
 
