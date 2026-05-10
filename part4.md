@@ -1007,272 +1007,40 @@ class Student {
 **Question:** A Customer must contact to a branch of a bank for a loan. Bank has name and code. Branch is inherited from it and has some of its own attributes and methods. Branch can create account, remove account, give loan etc. For getting loan, customer must have an account, which may be savings or current. Account must have account number, balance and can credit, debit and display balance. Different rates of interest are in savings and current account. Loan has loan number, type of loan and amount and has functions like pay EMI, prepayment, check status. Draw a class diagram for the above system denoting attributes and methods as public, private and protected as required.
 
 **Answer:**
-> **Note:** Below is a UML Class Diagram showing the relationships.
 
-```
-+------------------------------+
-|           Bank               |
-+------------------------------+
-| - name : String              |
-| - code : String              |
-+----------+-------------------+
-           | Inherits
-+----------+-------------------+
-|          Branch              |
-+------------------------------+
-| - branchId : String          |
-+------------------------------+
-| + createAccount()            |
-| + removeAccount()            |
-| + giveLoan()                 |
-+------+-----------+-----------+
-       | Manages   | Provides
-       v           v
-+--------------+  +------------------+
-|   Account    |  |      Loan        |
-| <<abstract>> |  +------------------+
-+--------------+  | - loanNumber     |
-| # accountNo  |  | - typeOfLoan     |
-| # balance    |  | - amount         |
-+--------------+  +------------------+
-| + credit()   |  | + payEMI()       |
-| + debit()    |  | + prepayment()   |
-| + display()  |  | + checkStatus()  |
-+--+-------+---+  +--------+---------+
-   |       |               | Takes
-   v       v               v
-+--------+ +--------+  +-----------+
-|Savings | |Current |  | Customer  |
-|Account | |Account |  +-----------+
-+--------+ +--------+  | - name    |
-|-intRate| |-intRate|  | - contact |
-+--------+ +--------+  +-----------+
-|+calc() | |+calc() |  |+reqLoan() |
-+--------+ +--------+  +-----------+
-
-Relationships:
-  Bank     <|---- Branch          (Inheritance)
-  Customer  1 ----  * Account     (Owns)
-  Customer  1 ----  * Loan        (Takes)
-  Branch    1 ----  * Account     (Manages)
-  Branch    1 ----  * Loan        (Provides)
-  Account  <|---- SavingsAccount  (Inheritance)
-  Account  <|---- CurrentAccount  (Inheritance)
-```
+> **📌 Refer to pictures shared in unofficial group.**
 
 ### 6.2 Sequence Diagram (Online Examination System)
 **Question:** In an online examination system examiner prepares and upload test papers. Examiner also schedules the time by sending information to admin. Admin sends invitations to the students by informing the due schedule. Examiner has the provision to modify and resubmit the question paper before the scheduled time. Student gives responses to the question paper and an acknowledgement is returned to the student upon submission. Examiner can check the responses and submit results to admin. Admin prepares the grade and students can see the grades. Draw UML sequence diagram for it.
 
 **Answer:**
-```
-  Examiner              Admin               Student
-     |                    |                    |
-     | Prepare Test       |                    |
-     | Papers             |                    |
-     |------------|       |                    |
-     |            |       |                    |
-     |<-----------+       |                    |
-     | Upload Test        |                    |
-     | Papers             |                    |
-     |------------|       |                    |
-     |            |       |                    |
-     |<-----------+       |                    |
-     |                    |                    |
-     | Schedule time ---->|                    |
-     |  (Send Info)       |                    |
-     |                    | Send Invitation -->|
-     |                    |  & Due Schedule    |
-     |                    |                    |
-     | [opt: Modify Paper]                     |
-     | | Modify Question  |                    |
-     | | Paper            |                    |
-     | | Resubmit Paper   |                    |
-     | | (Before Schedule)|                    |
-     | [end]                                   |
-     |                    |                    |
-     |                    |         Write Exam |
-     |                    |              |-----|
-     |                    |              |     |
-     |                    |              +---->|
-     |                    |                    |
-     |                    |<-- Submit Responses|
-     |                    |                    |
-     |                    | Return - - - - --->|
-     |                    | Acknowledgement    |
-     |                    |                    |
-     |<-- Forward --------|                    |
-     |    Responses       |                    |
-     |                    |                    |
-     | Check Responses    |                    |
-     |------------|       |                    |
-     |            |       |                    |
-     |<-----------+       |                    |
-     |                    |                    |
-     | Submit Results --->|                    |
-     |                    |                    |
-     |                    | Prepare Grades     |
-     |                    |----------|         |
-     |                    |          |         |
-     |                    |<---------+         |
-     |                    |                    |
-     |                    | View Grades - - -->|
-     |                    |                    |
 
-  ----> Synchronous message
-  - - > Return/Async message
-```
+> **📌 Refer to pictures shared in unofficial group.**
 
 ### 6.3 Sequence Diagram (Hospital Management System)
 **Question:** In a Hospital Management system for outdoor consultation a patient needs to take appointment from a receptionist. Receptionist on consultation and availability of Doctor gives an appointment upon payment. Patient approaches to doctor's cabin. Nurse associated with the Doctor checks the appointment and records several health parameters of the patients and sends those to the Doctor. Patient consults with the doctor. Nurse assists. Doctor treats the patient. Draw UML sequence diagram for it.
 
 **Answer:**
-```
-  Patient          Receptionist          Nurse             Doctor
-     |                  |                  |                  |
-     | Request -------->|                  |                  |
-     | Appointment      |                  |                  |
-     |                  | Check Doctor     |                  |
-     |                  | Availability     |                  |
-     |                  |------|           |                  |
-     |                  |      |           |                  |
-     |                  |<-----+           |                  |
-     |                  |                  |                  |
-     |<-- Ask for - - - |                  |                  |
-     |    Payment       |                  |                  |
-     |                  |                  |                  |
-     | Make Payment --->|                  |                  |
-     |                  |                  |                  |
-     |<-- Give ---------|                  |                  |
-     |    Appointment   |                  |                  |
-     |                  |                  |                  |
-     | Approach Cabin ------------------- >|                  |
-     |                  |                  |                  |
-     |                  |                  | Check Appt.      |
-     |                  |                  |------|           |
-     |                  |                  |      |           |
-     |                  |                  |<-----+           |
-     |                  |                  |                  |
-     |                  |                  | Record Health    |
-     |                  |                  | Parameters       |
-     |                  |                  |------|           |
-     |                  |                  |      |           |
-     |                  |                  |<-----+           |
-     |                  |                  |                  |
-     |                  |                  | Send Params ---->|
-     |                  |                  |                  |
-     | Consult with Doctor ---------------------------------->|
-     |                  |                  |                  |
-     |                  |                  | Assist Doctor -->|
-     |                  |                  |                  |
-     |<---------------------------------- Treat Patient -----|
-     |                  |                  |                  |
-```
+
+> **📌 Refer to pictures shared in unofficial group.**
 
 ### 6.4 Class Diagram (Course Registration System)
 **Question:** Draw a class diagram for Course Registration System as described below. Course Registration System has entities such as Course, Student, Instructor, Registration, Department, and Grade. Courses are abstract entities with attributes like CourseID, CourseName, and CourseDescription, along with methods to AddCourse() and RemoveCourse(). Students register for courses and can also drop courses. Instructors assign courses to students and can unassign them as needed. Registrations facilitate the process of students registering and unregistering for courses. Departments manage courses, adding and removing them from their curriculum. Grades are assigned to students, linking students to their performance in courses.
 
 **Answer:**
-```
-+-------------------+     +-----------------------+     +-------------------+
-|   Department      |     | Course <<abstract>>   |     |   Instructor      |
-+-------------------+     +-----------------------+     +-------------------+
-|                   |     | - CourseID : String   |     |                   |
-|                   |     | - CourseName : String |     |                   |
-+-------------------+     | - CourseDesc : String |     +-------------------+
-| + addCourse()     |     +-----------------------+     | + assignCourse()  |
-| + removeCourse()  |     | + AddCourse()         |     | + unassignCourse()|
-+--------+----------+     | + RemoveCourse()      |     +--------+----------+
-         | 1              +-----------+-----------+              | 1
-         | Manages              *     |                Teaches   |
-         +----------------------------+<-------------------------+
-                                      |
-                                      |
-+-------------------+     +-----------+-----------+     +-------------------+
-|     Student       |     |   Registration        |     |     Grade         |
-+-------------------+     +-----------------------+     +-------------------+
-|                   |     |                       |     | - letterGrade     |
-+-------------------+     +-----------------------+     +-------------------+
-| + registerFor()   |     | + facilitateReg()     |     | + assignTo()      |
-| + dropCourse()    |     | + facilitateUnreg()   |     |                   |
-+--------+----------+     +-----------------------+     +--------+----------+
-         |                                                       |
-         +-------------------------------------------------------+
 
-Relationships:
-  Department   1 ---- * Course       (Manages)
-  Instructor   1 ---- * Course       (Teaches)
-  Student      1 ---- * Registration (Makes)
-  Registration * ---- 1 Course       (For)
-  Grade        * ---- 1 Student      (Belongs to)
-  Grade        * ---- 1 Course       (Earned in)
-```
+> **📌 Refer to pictures shared in unofficial group.**
 
 ### 6.5 Use Case Diagram: University Examination System (2025)
 **Question 6(i):** In university examination system a paper setter (who is teacher) sets the question. The question is reviewed by a reviewer who is Head of the Department (who is a teacher) and final question is set. Examiner (who is a teacher) takes the examination of students. Copies are evaluated by teachers and marks are uploaded. Finally the result is published and students can see the results. Draw a use case diagram of it.
 
 **Answer:**
-```
-+-----------------------------------------------------------+
-|               University Examination System               |
-|                                                           |
-|    (Sets Question)                  (Reviews Question)    |
-|  +-----------------+               +-----------------+    |
-|  |                 |<--------------|                 |    |
-|  +-----------------+               +-----------------+    |
-|           ^                                 ^             |
-|           |                                 |             |
-|                                                           |
-|    (Takes Exam)                     (Evaluates Copies)    |
-|  +-----------------+               +-----------------+    |
-|  |                 |               |                 |    |
-|  +-----------------+               +-----------------+    |
-|           ^                                 ^             |
-|           |                                 |             |
-|                                                           |
-|    (Views Result)                   (Uploads Marks)       |
-|  +-----------------+               +-----------------+    |
-|  |                 |               |                 |    |
-|  +-----------------+               +-----------------+    |
-|           ^                                 ^             |
-|           |                                 |             |
-+-----------------------------------------------------------+
-            |                                 |
-         Student                           Teacher
-                                     (Paper Setter/HOD/Examiner)
-```
+
+> **📌 Refer to pictures shared in unofficial group.**
 
 ### 6.6 Sequence Diagram: Mental Counselling Centre (2025)
 **Question 6(ii):** In a Mental Counselling centre for consultation a patient needs to take online appointment from a portal. Portal checks the availability of Doctor and gives an appointment upon payment. With valid appointment a Patient approaches to doctor's cabin. Nurse associated with the Doctor check the appointment and records several health parameters of the patients. Patient consults with the doctor and Nurse assists. Doctor treats the patient. Draw UML sequence diagram for it.
 
 **Answer:**
-```
-  Patient              Portal               Doctor               Nurse
-     |                    |                    |                    |
-     | Request Appt.      |                    |                    |
-     |------------------->|                    |                    |
-     |                    | Check Availability |                    |
-     |                    |------------------->|                    |
-     |                    |<-------------------|                    |
-     |                    |                    |                    |
-     |<-------------------| (Request Payment)  |                    |
-     |                    |                    |                    |
-     | Make Payment       |                    |                    |
-     |------------------->|                    |                    |
-     |                    | Confirm Appt.      |                    |
-     |<-------------------|                    |                    |
-     |                    |                    |                    |
-     | Approach Cabin ------------------------>|                    |
-     |                    |                    |                    |
-     |                    |                    | Check Appt.        |
-     |                    |                    |------------------->|
-     |                    |                    |                    |
-     |                    |                    | Record Parameters  |
-     |                    |                    |<-------------------|
-     |                    |                    |                    |
-     | Consult Doctor --------------------------------------------->|
-     |                    |                    |                    |
-     |                    |                    |<-- Assist ---------|
-     |                    |                    |                    |
-     |<---------------------------------- Treat Patient             |
-     |                    |                    |                    |
-```
+
+> **📌 Refer to pictures shared in unofficial group.**
