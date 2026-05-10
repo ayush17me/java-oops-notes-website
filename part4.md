@@ -1008,39 +1008,39 @@ class Student {
 
 **Answer:**
 
-> **📌 Refer to pictures shared in unofficial group.**
+![Class Diagram - Banking System](2023%20uml1.png)
 
 ### 6.2 Sequence Diagram (Online Examination System)
 **Question:** In an online examination system examiner prepares and upload test papers. Examiner also schedules the time by sending information to admin. Admin sends invitations to the students by informing the due schedule. Examiner has the provision to modify and resubmit the question paper before the scheduled time. Student gives responses to the question paper and an acknowledgement is returned to the student upon submission. Examiner can check the responses and submit results to admin. Admin prepares the grade and students can see the grades. Draw UML sequence diagram for it.
 
 **Answer:**
 
-> **📌 Refer to pictures shared in unofficial group.**
+![Sequence Diagram - Online Examination System](2023%20uml2.png)
 
 ### 6.3 Sequence Diagram (Hospital Management System)
 **Question:** In a Hospital Management system for outdoor consultation a patient needs to take appointment from a receptionist. Receptionist on consultation and availability of Doctor gives an appointment upon payment. Patient approaches to doctor's cabin. Nurse associated with the Doctor checks the appointment and records several health parameters of the patients and sends those to the Doctor. Patient consults with the doctor. Nurse assists. Doctor treats the patient. Draw UML sequence diagram for it.
 
 **Answer:**
 
-> **📌 Refer to pictures shared in unofficial group.**
+![Sequence Diagram - Hospital Management System](2024%20uml.png)
 
 ### 6.4 Class Diagram (Course Registration System)
 **Question:** Draw a class diagram for Course Registration System as described below. Course Registration System has entities such as Course, Student, Instructor, Registration, Department, and Grade. Courses are abstract entities with attributes like CourseID, CourseName, and CourseDescription, along with methods to AddCourse() and RemoveCourse(). Students register for courses and can also drop courses. Instructors assign courses to students and can unassign them as needed. Registrations facilitate the process of students registering and unregistering for courses. Departments manage courses, adding and removing them from their curriculum. Grades are assigned to students, linking students to their performance in courses.
 
 **Answer:**
 
-> **📌 Refer to pictures shared in unofficial group.**
+![Class Diagram - Course Registration System](2024%20uml2.png)
 
 ### 6.5 Use Case Diagram: University Examination System (2025)
 **Question 6(i):** In university examination system a paper setter (who is teacher) sets the question. The question is reviewed by a reviewer who is Head of the Department (who is a teacher) and final question is set. Examiner (who is a teacher) takes the examination of students. Copies are evaluated by teachers and marks are uploaded. Finally the result is published and students can see the results. Draw a use case diagram of it.
 
 **Answer:**
 
-> **📌 Refer to pictures shared in unofficial group.**
+![Use Case Diagram - University Examination System](2025%20uml.png)
 
 ### 6.6 Sequence Diagram: Mental Counselling Centre (2025)
 **Question 6(ii):** In a Mental Counselling centre for consultation a patient needs to take online appointment from a portal. Portal checks the availability of Doctor and gives an appointment upon payment. With valid appointment a Patient approaches to doctor's cabin. Nurse associated with the Doctor check the appointment and records several health parameters of the patients. Patient consults with the doctor and Nurse assists. Doctor treats the patient. Draw UML sequence diagram for it.
 
 **Answer:**
 
-> **📌 Refer to pictures shared in unofficial group.**
+![Sequence Diagram - Mental Counselling Centre](2025%20uml2.png)

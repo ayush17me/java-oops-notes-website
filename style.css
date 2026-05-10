@@ -497,6 +497,27 @@ tr:hover td { background: rgba(108,92,231,0.04); }
   transition: width 0.1s;
 }
 
+/* ─── Images (UML Diagrams) ─── */
+.md-content img,
+.section img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 20px auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.md-content img:hover,
+.section img:hover {
+  transform: scale(1.02);
+  box-shadow: var(--glow), 0 12px 40px rgba(0, 0, 0, 0.5);
+  border-color: var(--border-hover);
+}
+
 /* ─── Footer ─── */
 .footer {
   text-align: center;
